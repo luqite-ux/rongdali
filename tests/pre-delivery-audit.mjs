@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { productFamilies } from "../lib/site-data.ts";
 
 const baseUrl = process.env.AUDIT_BASE_URL || "http://127.0.0.1:3101";
 const forbidden = new RegExp(
@@ -10,15 +11,7 @@ const forbidden = new RegExp(
 const routes = [
   "/",
   "/products",
-  "/products/drying-equipment",
-  "/products/powder-separation-equipment",
-  "/products/dust-collection-equipment",
-  "/products/ceramic-heater-band",
-  "/products/cast-aluminum-heater",
-  "/products/electric-heater",
-  "/products/air-duct-heater",
-  "/products/pipeline-air-heater",
-  "/products/thermal-oil-furnace-heater",
+  ...productFamilies.map((product) => `/products/${product.slug}`),
   "/applications",
   "/manufacturing",
   "/quality",
@@ -88,7 +81,7 @@ try {
   const sitemap = await apiPage.goto(`${baseUrl}/sitemap.xml`);
   assert.ok(sitemap?.ok(), "sitemap.xml must return 200");
   const sitemapText = await apiPage.locator("body").innerText();
-  assert.match(sitemapText, /\/products\/thermal-oil-furnace-heater/, "sitemap must include product details");
+  assert.match(sitemapText, /\/products\/thermal-oil-furnace/, "sitemap must include product details");
   assert.match(sitemapText, /\/news/, "sitemap must include news empty-state list");
   await apiPage.close();
 } finally {
