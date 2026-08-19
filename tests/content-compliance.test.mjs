@@ -12,7 +12,7 @@ const commerce = new RegExp(String.raw`\b(ca` + String.raw`rt|check` + String.ra
 function collectFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
-    if (["node_modules", ".next", ".git"].includes(name)) return [];
+    if (["node_modules", ".next", ".git", "output"].includes(name)) return [];
     return statSync(full).isDirectory() ? collectFiles(full) : [full];
   });
 }

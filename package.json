@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node tests/content-compliance.test.mjs && node tests/site-structure.test.mjs",
-    "audit:pre-delivery": "node tests/pre-delivery-audit.mjs"
+    "audit:pre-delivery": "node tests/pre-delivery-audit.mjs",
+    "audit:live": "node tests/live-audit.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.104.1",
