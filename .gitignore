@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+output
+.env
+.env.local
+.vercel
+*.log
+playwright-contact-mobile.png
