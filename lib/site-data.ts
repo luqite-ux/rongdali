@@ -22,8 +22,8 @@ export const company = {
   adminDisplayName: "江苏荣达利机械有限公司",
   address: "No. 11 Zefu South Road, Qinnan Industrial Park, Yancheng, Jiangsu, China",
   phones: ["+86 139 2181 7777"],
-  email: "Wr@rongdali.com",
-  domain: "www.rongdali.com",
+  email: "info@rongdalimachinery.com",
+  domain: "www.rongdalimachinery.com",
   tagline: "Custom environmental equipment and industrial heating systems for demanding production sites."
 };
 

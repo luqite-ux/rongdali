@@ -6,7 +6,7 @@ import { company } from "@/lib/site-data";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.rongdali.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.rongdalimachinery.com"),
   title: {
     default: "Rongdali | Environmental Equipment & Industrial Heating",
     template: "%s | Rongdali"
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.rongdali.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.rongdalimachinery.com";
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
