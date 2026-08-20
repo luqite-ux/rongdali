@@ -33,3 +33,13 @@ assert.match(data, /Jiangsu Rongdali Machinery Co\., Ltd\./, "company name must 
 assert.match(data, /ceramic-heater-band/, "product detail slug missing");
 assert.match(data, /thermal-oil-furnace-heater/, "thermal oil product missing");
 assert.match(data, /supportedLocales\s*=\s*\["en"\]/, "English single-language launch expected");
+
+const imageMatches = [...data.matchAll(/image:\s*"([^"]+)"/g)].map((match) => match[1]);
+const uniqueImages = new Set(imageMatches);
+assert.ok(imageMatches.length >= 9, "all product families should define a primary image");
+assert.ok(uniqueImages.size >= 8, "product primary images should come from distinct customer assets");
+assert.equal(
+  imageMatches.filter((image) => image === "/assets/heater-products.jpg").length,
+  0,
+  "heater products must not all reuse the old generic catalog image",
+);
