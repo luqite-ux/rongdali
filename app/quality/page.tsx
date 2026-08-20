@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
 import { qualityItems } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Quality & Certificates",
-  description: "Quality control communication, inspection coordination, and certificate gallery for Rongdali industrial equipment projects."
+  description: "Quality control communication, inspection coordination, and certificate gallery for Rongdali industrial equipment projects.",
+  ...canonicalMetadata("/quality")
 };
 
 export default function QualityPage() {

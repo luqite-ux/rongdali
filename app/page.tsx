@@ -8,6 +8,11 @@ import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { getProducts } from "@/lib/products-db";
 import { capabilityCards, company, faqItems, galleryImages, lineFlow, metrics } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
+
+export const metadata = {
+  ...canonicalMetadata("/")
+};
 
 export const revalidate = 60;
 

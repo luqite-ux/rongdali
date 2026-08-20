@@ -1,10 +1,12 @@
 import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { getProducts } from "@/lib/products-db";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Products",
-  description: "RDL drying equipment, powder separators, dust collection equipment, ceramic heater bands, cast aluminum heaters, electric heaters, duct heaters, pipeline heaters, and thermal oil furnace heaters from Rongdali."
+  description: "RDL drying equipment, powder separators, dust collection equipment, ceramic heater bands, cast aluminum heaters, electric heaters, duct heaters, pipeline heaters, and thermal oil furnace heaters from Rongdali.",
+  ...canonicalMetadata("/products")
 };
 
 export const revalidate = 60;

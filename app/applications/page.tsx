@@ -2,10 +2,12 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { lineFlow } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Applications",
-  description: "Rongdali equipment applications for cement, steel, boilers, building materials, metallurgy, chemical production, grain processing, mining, manufactured sand, and aggregate yards."
+  description: "Rongdali equipment applications for cement, steel, boilers, building materials, metallurgy, chemical production, grain processing, mining, manufactured sand, and aggregate yards.",
+  ...canonicalMetadata("/applications")
 };
 
 export default function ApplicationsPage() {

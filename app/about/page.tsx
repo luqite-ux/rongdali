@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
 import { company, metrics } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "About Us",
-  description: "Learn about Jiangsu Rongdali Machinery, a Yancheng manufacturer of environmental equipment and industrial heating products."
+  description: "Learn about Jiangsu Rongdali Machinery, a Yancheng manufacturer of environmental equipment and industrial heating products.",
+  ...canonicalMetadata("/about")
 };
 
 export default function AboutPage() {

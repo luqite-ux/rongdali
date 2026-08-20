@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { galleryImages } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Projects",
-  description: "Factory, workshop, product, and certificate scenes from Rongdali environmental equipment and industrial heating manufacturing."
+  description: "Factory, workshop, product, and certificate scenes from Rongdali environmental equipment and industrial heating manufacturing.",
+  ...canonicalMetadata("/projects")
 };
 
 export default function ProjectsPage() {

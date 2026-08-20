@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
 import { SectionHeading } from "@/components/section-heading";
 import { getProductBySlug, getProducts } from "@/lib/products-db";
+import { canonicalMetadata, siteUrl } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -16,9 +17,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
+  const image = product?.image;
+  const imageUrl = image?.startsWith("http") ? image : image ? new URL(image, siteUrl).toString() : undefined;
   return {
     title: product?.title || "Product",
-    description: product?.summary
+    description: product?.summary,
+    ...canonicalMetadata(`/products/${slug}`),
+    openGraph: {
+      title: product?.title || "Product",
+      description: product?.summary,
+      url: new URL(`/products/${slug}`, siteUrl).toString(),
+      images: imageUrl ? [imageUrl] : undefined
+    }
   };
 }
 

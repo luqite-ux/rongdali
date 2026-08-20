@@ -1,10 +1,12 @@
 import { InquiryForm } from "@/components/inquiry-form";
 import { SectionHeading } from "@/components/section-heading";
 import { company } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact Rongdali to discuss custom environmental equipment, dust collection systems, drying equipment, separators, and industrial heaters."
+  description: "Contact Rongdali to discuss custom environmental equipment, dust collection systems, drying equipment, separators, and industrial heaters.",
+  ...canonicalMetadata("/contact")
 };
 
 export default function ContactPage() {

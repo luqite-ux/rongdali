@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { capabilityCards } from "@/lib/site-data";
 import { SectionHeading } from "@/components/section-heading";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Manufacturing Capability",
-  description: "Rongdali factory capability, workshops, fabrication resources, custom production, and industrial equipment manufacturing."
+  description: "Rongdali factory capability, workshops, fabrication resources, custom production, and industrial equipment manufacturing.",
+  ...canonicalMetadata("/manufacturing")
 };
 
 export default function ManufacturingPage() {

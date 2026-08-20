@@ -1,10 +1,12 @@
 import { CheckCircle2 } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { faqItems } from "@/lib/site-data";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "FAQ",
-  description: "Common project questions about Rongdali product categories, customization, project information, inspection documents, and production lead time."
+  description: "Common project questions about Rongdali product categories, customization, project information, inspection documents, and production lead time.",
+  ...canonicalMetadata("/faq")
 };
 
 export default function FaqPage() {
