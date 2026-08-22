@@ -139,24 +139,44 @@ export default async function HomePage() {
       </section>
 
       <section className="px-5 py-16 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <SectionHeading
-            eyebrow="Motion Detail"
-            title="Real heating equipment details in motion"
-            body="Short product videos show the texture of cast aluminum heaters and thermal oil heating control scenes, adding practical visual evidence without turning the site into a showroom."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { src: "/videos/cast-aluminum-heater.mp4", poster: "/assets/heater-products.jpg", title: "Cast aluminum heater detail" },
-              { src: "/videos/thermal-oil-heater.mp4", poster: "/assets/workshop-1.jpg", title: "Thermal oil heating control" }
-            ].map((video) => (
-              <figure key={video.src} className="overflow-hidden rounded-[8px] border border-blue-100 bg-white shadow-lift">
-                <div className="relative aspect-[9/12] bg-gradient-to-br from-blue-50 to-white">
-                  <video className="h-full w-full object-cover" src={video.src} poster={video.poster} autoPlay muted loop playsInline preload="metadata" />
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Motion Detail"
+              title="Equipment motion, built for technical buyers"
+              body="A focused control-scene video gives buyers a clearer sense of heating equipment operation while keeping the homepage clean, premium, and easy to scan."
+            />
+            <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              {["Live control scene", "Custom heating system", "Inquiry-ready evidence"].map((item) => (
+                <div key={item} className="flex items-center gap-3 rounded-[8px] border border-blue-100 bg-white/82 px-4 py-3 shadow-lift">
+                  <CheckCircle2 className="shrink-0 text-brand-blue" size={18} />
+                  <span className="text-sm font-bold text-ink">{item}</span>
                 </div>
-                <figcaption className="p-4 text-sm font-bold text-ink">{video.title}</figcaption>
-              </figure>
-            ))}
+              ))}
+            </div>
+          </div>
+          <div className="relative overflow-hidden rounded-[8px] border border-white bg-white p-3 shadow-lift">
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-sky via-white to-red-50/60" />
+            <figure className="relative overflow-hidden rounded-[8px] border border-blue-100 bg-ink">
+              <div className="relative aspect-[16/9]">
+                <video
+                  className="h-full w-full object-cover"
+                  src="/videos/thermal-oil-heater.mp4#t=0.8"
+                  poster="/assets/thermal-oil-heater.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+              </div>
+              <figcaption className="flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-4">
+                <span className="text-sm font-black uppercase tracking-[0.18em] text-brand-blue">Thermal Oil Heating Control</span>
+                <Link href="/products/thermal-oil-furnace-heater" className="inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-brand-blue">
+                  View system <ArrowRight size={16} />
+                </Link>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
