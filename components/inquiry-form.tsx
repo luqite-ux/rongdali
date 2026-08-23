@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { InquiryCaptchaField } from "@/components/inquiry-captcha-field";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm({ interest = "Industrial equipment project" }: { interest?: string }) {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
+  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0);
 
   async function onSubmit(formData: FormData) {
     setState("submitting");
@@ -20,8 +22,12 @@ export function InquiryForm({ interest = "Industrial equipment project" }: { int
       country: String(formData.get("country") || ""),
       interest: String(formData.get("interest") || interest),
       message: String(formData.get("message") || ""),
-      sourcePath: window.location.pathname
+      sourcePath: window.location.pathname,
+      captchaScope: String(formData.get("captchaScope") || ""),
+      captchaToken: String(formData.get("captchaToken") || ""),
+      captchaAnswer: String(formData.get("captchaAnswer") || "")
     };
+    setCaptchaRefreshKey((key) => key + 1);
 
     const response = await fetch("/api/inquiries", {
       method: "POST",
@@ -60,6 +66,7 @@ export function InquiryForm({ interest = "Industrial equipment project" }: { int
           placeholder="Tell us about the product category, dimensions, material, working temperature, medium, quantity, and destination country."
         />
       </label>
+      <InquiryCaptchaField refreshKey={captchaRefreshKey} />
       <button
         type="submit"
         disabled={state === "submitting"}
